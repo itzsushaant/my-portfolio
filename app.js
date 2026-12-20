@@ -444,3 +444,32 @@ function handleContactSubmit(e) {
   showToast('Opening your email client...');
   window.location.href = `mailto:s.b.sushaant@gmail.com?subject=${subject}&body=${body}`;
 }
+/* =========================================================
+   CIRCLE-CROPPED FAVICON FROM PROFILE PHOTO
+========================================================= */
+(function setCircleFavicon() {
+  const img = new Image();
+  img.src = localStorage.getItem('sushaant_avatar_preview') || 'profile.jpg';
+  img.onload = () => {
+    try {
+      const size = 64;
+      const canvas = document.createElement('canvas');
+      canvas.width = size;
+      canvas.height = size;
+      const ctx = canvas.getContext('2d');
+      ctx.beginPath();
+      ctx.arc(size / 2, size / 2, size / 2, 0, Math.PI * 2);
+      ctx.closePath();
+      ctx.clip();
+      const minSide = Math.min(img.width, img.height);
+      const sx = (img.width - minSide) / 2;
+      const sy = 0;
+      ctx.drawImage(img, sx, sy, minSide, minSide, 0, 0, size, size);
+      const link = document.getElementById('favicon');
+      if (link) {
+        link.type = 'image/png';
+        link.href = canvas.toDataURL('image/png');
+      }
+    } catch (_) {}
+  };
+})();
